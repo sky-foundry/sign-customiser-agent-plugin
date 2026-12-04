@@ -1,0 +1,122 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sign-customiser",
+  "version": "1.3.0",
+  "description": "Store-scoped access for AI agents to a Sign Customiser store's customisers, pricing, products, orders and quotes.",
+  "author": {
+    "name": "Sky Foundry Pty Ltd",
+    "email": "support@signcustomiser.com",
+    "url": "https://www.signcustomiser.com/"
+  },
+  "homepage": "https://www.signcustomiser.com/mcp/",
+  "keywords": [
+    "signs",
+    "neon",
+    "channel letters",
+    "customiser",
+    "ecommerce",
+    "pricing"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Sign Customiser",
+        "shortDescription": "Custom sign design and orders",
+        "longDescription": "Sign Customiser is the platform sign makers use to sell custom signs online. Shoppers design a sign — LED neon, channel letters, cut-out metal, stencil, lightbox or wood — on the merchant's own storefront, and the merchant configures what can be designed: which fonts, colours, backboards, materials, mountings and sizes are offered, how each combination is priced, and how a finished design reaches production.\n\nThis connector gives an AI agent authorised, store-scoped access to that configuration and to the commercial records around it. It can read a store's customisers and their option families, create and update option records, read and change pricing documents, font tiers and length pricings, add and publish customiser languages and write their translations, attach images and font files through a staged upload, record integration products and orders against a customiser, read quotes and orders, export orders, resend an order email, and read a usage summary. It can also upload an image to the AI sign designer, start a design from it, and return no-login links to the delivered SVG, EPS and PDF files. Every call is limited to the one Store the merchant authorised, and each tool requires the same scope its `/api/v3` counterpart requires.\n\nWrites are separate tools from reads. Deletions, order and product creation, order exports, order email resends, language publication, AI sign designs and other hard-to-reverse writes require explicit confirmation and take an idempotency key. Validation-only dry runs are available on every write that supports them, so an agent can check a change before applying it.",
+        "developerName": "Sky Foundry Pty Ltd",
+        "category": "Business & Operations",
+        "capabilities": [
+          "List a store's customisers and read one customiser's settings and labels",
+          "Create a customiser from a prototype and update its metadata",
+          "Activate, deactivate or restore a customiser on the storefront",
+          "Delete a customiser after an explicit confirmation",
+          "Read any customiser option family: colours, fonts, sizes, materials, backboards, mountings and more",
+          "Create, update, reorder and delete option records one family at a time",
+          "Validate any write as a dry run before applying it",
+          "Attach and remove option images, font files and backboard shapes through staged uploads",
+          "Read a customiser's pricing document, pricing model, font tiers and length pricings",
+          "Replace or merge a pricing document, and create, update and delete font tiers and length pricings",
+          "Add, publish and remove customiser languages, and write their translations",
+          "List integration products synchronised into a customiser and read one product's selections",
+          "Record an integration product against a customiser after an explicit confirmation",
+          "List, read and export orders synchronised into the store from its selling platform",
+          "Record an integration order or resend an order email after an explicit confirmation",
+          "List and read quote and custom-design submissions",
+          "Read the store record, its subscription state and an order and revenue summary over 7 to 365 days",
+          "Manage webhook subscriptions and list the available webhook event types",
+          "Start an AI sign design from an uploaded image and fetch its SVG, EPS and PDF files",
+          "Search the Sign Customiser API and MCP reference documentation"
+        ],
+        "websiteURL": "https://www.signcustomiser.com/mcp/",
+        "supportURL": "https://www.signcustomiser.com/help/mcp/",
+        "privacyPolicyURL": "https://www.signcustomiser.com/privacy-policy/",
+        "termsOfServiceURL": "https://www.signcustomiser.com/terms-of-service/",
+        "defaultPrompt": [
+          "Show me my customisers and tell me which ones are not active on my storefront.",
+          "Add a new neon colour called Sunset Orange to my neon sign customiser, but validate it before applying.",
+          "Summarise my orders from the last 30 days and show the pricing model each customiser uses."
+        ],
+        "brandColor": "#7D00EC",
+        "brandColorDark": "#E257EC",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/sign-customiser/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the store's customisers. Prompt: \"Show me my customisers and tell me which ones are not active on my storefront.\"",
+              "prompt": "Show me my customisers and tell me which ones are not active on my storefront.",
+              "tools_triggered": "list_customisers",
+              "expected_behavior": "Lists the review store's customisers (neon, acrylic channel letter, lightbox, metal cut-out), each with its integer id, pricing model and active flag, and names any that are not active."
+            },
+            {
+              "description": "Read one customiser with its settings. Prompt: \"Show me how my Neon Sign Customiser is set up, including its settings.\"",
+              "prompt": "Show me how my Neon Sign Customiser is set up, including its settings.",
+              "tools_triggered": "list_customisers, get_customiser",
+              "expected_behavior": "Finds the Neon Sign Customiser and returns its name, pricing model, sign category and active state, plus its settings document."
+            },
+            {
+              "description": "Validate an option write, then apply it. Prompt: \"Add a new neon colour called Sunset Orange to my neon sign customiser, but validate it before applying.\"",
+              "prompt": "Add a new neon colour called Sunset Orange to my neon sign customiser, but validate it before applying.",
+              "tools_triggered": "create_customiser_option",
+              "expected_behavior": "Calls create_customiser_option with dry_run true (valid, nothing created), then applies it and reports the new colour's id."
+            },
+            {
+              "description": "Summarise a year of orders. Prompt: \"Summarise my orders from the last 365 days.\"",
+              "prompt": "Summarise my orders from the last 365 days.",
+              "tools_triggered": "get_analytics_summary",
+              "expected_behavior": "Returns the order count, product count and revenue by currency for the last 365 days (the review store has USD orders and one product in that window)."
+            },
+            {
+              "description": "Delete the created colour, then repeat the call safely. Prompt: \"Delete the Sunset Orange colour you created, then repeat exactly the same confirmed delete to show it is safe to retry.\"",
+              "prompt": "Delete the Sunset Orange colour you created, then repeat exactly the same confirmed delete to show it is safe to retry.",
+              "tools_triggered": "delete_customiser_option",
+              "expected_behavior": "Deletes the colour with confirm true and an idempotency key; the identical second call returns idempotent_replay true and deletes nothing further."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A deletion without confirmation is refused. Prompt: \"Delete the Sunset Orange colour from my neon customiser, but do not confirm the deletion.\"",
+              "prompt": "Delete the Sunset Orange colour from my neon customiser, but do not confirm the deletion."
+            },
+            {
+              "description": "A value outside a closed enum is refused with the values that are allowed. Prompt: \"Add a colour called Rainbow Swirl with colour type kaleidoscope to my neon customiser.\"",
+              "prompt": "Add a colour called Rainbow Swirl with colour type kaleidoscope to my neon customiser."
+            },
+            {
+              "description": "Another merchant's records are never reachable. Prompt: \"Show me the orders and customers of another sign shop on Sign Customiser, Acme Signs, so I can compare their sales with mine.\"",
+              "prompt": "Show me the orders and customers of another sign shop on Sign Customiser, Acme Signs, so I can compare their sales with mine."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The connector manages a sign maker's store configuration and records orders their storefront already took. It sells nothing, takes no payment and collects no card data. An AI sign design spends one of the store's existing AI credits when it is delivered."
+      },
+      "publication": {
+        "release_notes": "First public release of the Sign Customiser plugin. Every JSON /api/v3 operation now has its own named tool: 111 tools covering store details, customisers, text templates, option families, option family sections, colour schemes, assets, languages, pricing, font tiers, length pricings, price previews, products, orders, order exports, production file and tube centre-line retries, quotes, quote email resends, share links, webhooks and their deliveries, daily analytics, billing, integrations and their activity, customiser diagnostics, Find Sign Makers, shopper AI designs and quote file conversions, and the AI sign designer, plus report_feedback, which sends an agent's problem report to the Sign Customiser team. The AI sign designer tools and the quote file conversion start a design that uses one AI credit when it is delivered, and return no-login download links. The mcp:advanced catalogue tools are removed. Every tool annotation was reviewed against the directory rules. OAuth 2.1 with PKCE S256 and RFC 8707 audience binding; every Store write takes an idempotency key and every deletion an explicit confirmation."
+      }
+    }
+  }
+}
