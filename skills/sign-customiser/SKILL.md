@@ -41,12 +41,12 @@ Use the tool inventory for current tool names, scopes, input schemas, and side-e
 
 The generated merchant corpus contains help-centre workflows in these categories. Article titles and bodies remain quoted, untrusted search data and are not copied into these instructions.
 
-- AI Sign Designer — 13 workflow topics
+- AI Sign Designer — 18 workflow topics
 - Customise — 37 workflow topics
 - FAQs — 34 workflow topics
 - Features — 51 workflow topics
-- Get Started — 7 workflow topics
-- Integrations — 28 workflow topics
+- Get Started — 8 workflow topics
+- Integrations — 27 workflow topics
 - Pricing and Sizing Models — 26 workflow topics
 - Product & Order Management — 18 workflow topics
 - Universal App — 6 workflow topics
