@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sign-customiser",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Store-scoped access for AI agents to a Sign Customiser store's customisers, pricing, products, orders and quotes.",
   "author": {
     "name": "Sky Foundry Pty Ltd",
@@ -90,16 +90,16 @@
               "expected_behavior": "Returns the order count, product count and revenue by currency for the last 365 days (the review store has USD orders and one product in that window)."
             },
             {
-              "description": "Delete the created colour, then repeat the call safely. Prompt: \"Delete the Sunset Orange colour you created, then repeat exactly the same confirmed delete to show it is safe to retry.\"",
-              "prompt": "Delete the Sunset Orange colour you created, then repeat exactly the same confirmed delete to show it is safe to retry.",
+              "description": "Delete the created colour, then repeat the call safely. Prompt: \"Delete the Sunset Orange colour you created, then repeat exactly the same delete to show it is safe to retry.\"",
+              "prompt": "Delete the Sunset Orange colour you created, then repeat exactly the same delete to show it is safe to retry.",
               "tools_triggered": "delete_customiser_option",
-              "expected_behavior": "Deletes the colour with confirm true and an idempotency key; the identical second call returns idempotent_replay true and deletes nothing further."
+              "expected_behavior": "Deletes the colour with an idempotency key once the person approves it; the identical second call returns idempotent_replay true and deletes nothing further."
             }
           ],
           "negative": [
             {
-              "description": "A deletion without confirmation is refused. Prompt: \"Delete the Sunset Orange colour from my neon customiser, but do not confirm the deletion.\"",
-              "prompt": "Delete the Sunset Orange colour from my neon customiser, but do not confirm the deletion."
+              "description": "A deletion of an option the customiser does not have is refused. Prompt: \"Delete the colour with id 2147483647 from my neon customiser.\"",
+              "prompt": "Delete the colour with id 2147483647 from my neon customiser."
             },
             {
               "description": "A value outside a closed enum is refused with the values that are allowed. Prompt: \"Add a colour called Rainbow Swirl with colour type kaleidoscope to my neon customiser.\"",
@@ -115,7 +115,7 @@
         "commerce_description": "The connector manages a sign maker's store configuration and records orders their storefront already took. It sells nothing, takes no payment and collects no card data. An AI sign design spends one of the store's existing AI credits when it is delivered."
       },
       "publication": {
-        "release_notes": "Version 1.4.1. The tool list is about 60 percent smaller, so it fits the size limits of the agent directories: tool and argument descriptions are shorter, output schemas list their top-level fields, and input schemas are nested at most four levels deep. The 111 tools, their names, scopes, annotations and behaviour are unchanged."
+        "release_notes": "Version 1.4.2. The person, not the agent, approves consequential writes. The confirm argument is gone from every tool except three AI sign designer tools. A client that supports MCP elicitation asks the person before the write runs, and a decline changes nothing. Other clients apply the write after their own approval prompt, which the tool annotations ask for. The 111 tools, their names and scopes are unchanged."
       }
     }
   }

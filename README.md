@@ -98,7 +98,7 @@ You can revoke a connection at any time from **MCP Server** in the Sign Customis
 
 ## Safety
 
-Reads and writes are separate tools. Deletions, order and product creation, order exports, order email resends, language publication and AI sign designs need explicit confirmation and take an idempotency key. Most writes support a validation-only dry run.
+Reads and writes are separate tools. Deletions, order and product creation, order exports, order email resends and language publication need the approval of the person using the AI client, never of the agent: the client asks before the write runs, and a client that supports MCP elicitation is asked again by the server. These writes take an idempotency key. The three AI sign designer tools that spend a credit or delete a design also take `confirm: true`. Most writes support a validation-only dry run.
 
 No tool returns a link to an AI-generated file. An AI sign design job, an AI design or a product with an AI design returns `admin_url`, its page in the Sign Customiser admin, where the merchant views and downloads the files.
 
