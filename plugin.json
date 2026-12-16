@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sign-customiser",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Store-scoped access for AI agents to a Sign Customiser store's customisers, pricing, products, orders and quotes.",
   "author": {
     "name": "Sky Foundry Pty Ltd",
@@ -115,7 +115,7 @@
         "commerce_description": "The connector manages a sign maker's store configuration and records orders their storefront already took. It sells nothing, takes no payment and collects no card data. An AI sign design spends one of the store's existing AI credits when it is delivered."
       },
       "publication": {
-        "release_notes": "Version 1.4.0. AI sign design results no longer contain links to the generated SVG, EPS, PDF, DXF or preview files. Each AI sign design job, AI design and product with an AI design now returns a link to its page in the Sign Customiser admin, where the merchant views and downloads the files. The plugin description now lists every tool that sends, publishes, deletes, spends AI credits or changes access. The 111 tools, their scopes and their annotations are otherwise unchanged."
+        "release_notes": "Version 1.4.1. The tool list is about 60 percent smaller, so it fits the size limits of the agent directories: tool and argument descriptions are shorter, output schemas list their top-level fields, and input schemas are nested at most four levels deep. The 111 tools, their names, scopes, annotations and behaviour are unchanged."
       }
     }
   }
