@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sign-customiser",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Store-scoped access for AI agents to a Sign Customiser store's customisers, pricing, products, orders and quotes.",
   "author": {
     "name": "Sky Foundry Pty Ltd",
@@ -112,10 +112,10 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "The connector manages a sign maker's store configuration and records orders their storefront already took. It sells nothing, takes no payment and collects no card data. An AI sign design spends one of the store's existing AI credits when it is delivered."
+        "commerce_description": "The connector manages a sign maker's store configuration and records orders their storefront already took. It sells nothing, takes no payment and collects no card data. An AI sign design spends 25 of the store's existing AI credits (US$0.25) when it is delivered, and none if it fails."
       },
       "publication": {
-        "release_notes": "Version 1.4.2. The person, not the agent, approves consequential writes. The confirm argument is gone from every tool except three AI sign designer tools. A client that supports MCP elicitation asks the person before the write runs, and a decline changes nothing. Other clients apply the write after their own approval prompt, which the tool annotations ask for. The 111 tools, their names and scopes are unchanged."
+        "release_notes": "Version 1.4.3. AI credits are rescaled: one credit now costs US$0.01, so an AI sign design holds and spends 25 credits (US$0.25), the same price as before. create_ai_sign_design_job and create_quote_ai_design take max_credits: 25. The 111 tools, their names and scopes are unchanged."
       }
     }
   }

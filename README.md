@@ -22,13 +22,13 @@ Most tools only read. The tools below send something outside the Store, publish 
 - [`resend_quote_email`](https://www.signcustomiser.com/help/mcp/tools/resend_quote_email/): Queues the quote email again, to the address the quote form sends to. The email reaches an inbox outside Sign Customiser and cannot be recalled. Changes no quote.
 - [`create_webhook_subscription`](https://www.signcustomiser.com/help/mcp/tools/create_webhook_subscription/): Creates one subscription, so future events of that topic are delivered to the URL as outbound HTTPS requests. Issues a signing secret that is returned once and cannot be read back.
 - [`update_webhook_subscription`](https://www.signcustomiser.com/help/mcp/tools/update_webhook_subscription/): Changes where future events of that topic are delivered, as outbound HTTPS requests to the new URL. Leaves the signing secret as it was.
-- [`create_ai_sign_design_job`](https://www.signcustomiser.com/help/mcp/tools/create_ai_sign_design_job/): Uses the source. It cannot start another design. Holds one credit of the store. Delivery charges it; a failed design releases it. Sends the source image to the external AI image providers that the AI sign designer uses.
-- [`create_quote_ai_design`](https://www.signcustomiser.com/help/mcp/tools/create_quote_ai_design/): Holds one credit of the store. Delivery charges it; a refused or failed design releases it. Sends the quote file to the external AI image providers that the AI sign designer uses. Copies the quote file to private storage. The quote does not change.
+- [`create_ai_sign_design_job`](https://www.signcustomiser.com/help/mcp/tools/create_ai_sign_design_job/): Uses the source. It cannot start another design. Holds 25 credits of the store. Delivery charges them; a failed design releases them. Sends the source image to the external AI image providers that the AI sign designer uses.
+- [`create_quote_ai_design`](https://www.signcustomiser.com/help/mcp/tools/create_quote_ai_design/): Holds 25 credits of the store. Delivery charges them; a refused or failed design releases them. Sends the quote file to the external AI image providers that the AI sign designer uses. Copies the quote file to private storage. The quote does not change.
 
 ### Spend AI credits
 
-- [`create_ai_sign_design_job`](https://www.signcustomiser.com/help/mcp/tools/create_ai_sign_design_job/): Holds one credit of the store. Delivery charges it; a failed design releases it.
-- [`create_quote_ai_design`](https://www.signcustomiser.com/help/mcp/tools/create_quote_ai_design/): Holds one credit of the store. Delivery charges it; a refused or failed design releases it.
+- [`create_ai_sign_design_job`](https://www.signcustomiser.com/help/mcp/tools/create_ai_sign_design_job/): Holds 25 credits of the store. Delivery charges them; a failed design releases them.
+- [`create_quote_ai_design`](https://www.signcustomiser.com/help/mcp/tools/create_quote_ai_design/): Holds 25 credits of the store. Delivery charges them; a refused or failed design releases them.
 
 ### Delete
 
